@@ -91,10 +91,11 @@ We are still early in development. It would be of great help if you could instal
 * The output of the puppet resource command with debug on.
 
 ## What would prevent you from using this today 
-Was installation ok - were any instructions missing or unclear ?
-What was confusing ?
-Our credentials are stored in a flat file, what are your guidelines for storing and specifying credentials - is there a standard that you are bound by ?
-If applicable: Puppet device: what is missing, documentation ? functionality ? support ? 
+* Was installation ok - were any instructions missing or unclear ?
+* What was confusing ?
+* Our credentials are stored in a flat file, what are your guidelines for storing and specifying credentials - is there a standard that you are bound by ?
+* If applicable: Puppet device: what is missing, documentation ? functionality ? support ? 
+
 # Extended goals
 ## Running puppet device
 * Running the new version of puppet device, that gives apply like functionality
