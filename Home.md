@@ -37,7 +37,7 @@ default{
   }
 }
 ```
-1. install the net-ssh-telnet and puppet-resource_api gems for the agent
+1. install the net-ssh-telnet and puppet-resource_api gems for the agent as root
 ```
 /opt/puppetlabs/puppet/bin/gem install net-ssh-telnet
 /opt/puppetlabs/puppet/bin/gem install puppet-resource_api
@@ -101,6 +101,7 @@ We are still early in development. It would be of great help if you could instal
 * Running the new version of puppet device, that gives apply like functionality
 * Running the new version of puppet device, that gives resource like functionality
 * Running the new version of puppet device, that gives remote facts
+
 # Issues and Dependencies
 When first getting this set up and running on test machines we encountered some issues, as below. If you hit issues check these points
 
