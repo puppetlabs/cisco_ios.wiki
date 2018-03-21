@@ -23,17 +23,17 @@ Create / edit an entry for the cisco ios device, one entry per device
 ```
 [target]
   type cisco_ios
-  url file:///Users/tp/.puppetlabs/etc/puppet/cisco.yaml
+  url file:///Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
-1. Create the credentials yaml eg  /Users/tp/.puppetlabs/etc/puppet/cisco.yaml
+1. Create the credentials hocon file eg  /Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
-default{
-  node {
-    address = cisco_device.puppetlabs.net
-    port: 22
-    username = admin
-    password = <PASSWORD>
-    enable_password = <PASSWORD>
+default: {
+  node: {
+    "address": "cisco_device.puppetlabs.net"
+    "port": 22
+    "username": "admin"
+    "password": "<PASSWORD>"
+    "enable_password": "<PASSWORD>"
   }
 }
 ```
@@ -70,7 +70,7 @@ syslog_server
 tacacs
 The command 
 ```
-env FACTER_URL="file:///Users/tp/.puppetlabs/etc/puppet/cisco.yaml" puppet resource ntp_config
+env FACTER_url="file:///Users/tp/.puppetlabs/etc/puppet/cisco.yaml" puppet resource ntp_config
 ```
 ## Useful additional flags
 ```
