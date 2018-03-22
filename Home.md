@@ -3,7 +3,7 @@
 # How to install and configure the module. 
 ## Simple setup (puppet resource only)
 
-Follow the steps 1 through 5 only. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
+Follow the steps 1 through 4 only. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
 
 ## Advanced setup (puppet resource and puppet device)
 
@@ -13,19 +13,19 @@ Other deployments are not supported as yet. eg having the master and device on s
 
 ## Installing from source. 
 
-1. You should have access to the Github repo. 
-1. Download extract the git tar into a directory (/etc/puppetlabs/code/modules) eugh, this sucks
-1. Find the location for device.conf 
+* You should have access to the Github repo
+* Download extract the git tar into a directory (/etc/puppetlabs/code/modules) eugh, this sucks
+* Find the location for device.conf 
 ```
 puppet config print deviceconfig
 ```
-Create / edit an entry for the cisco ios device, one entry per device
+* Create / edit an entry for the cisco ios device, one entry per device
 ```
 [target]
   type cisco_ios
   url file:///Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
-1. Create the credentials hocon file eg  /Users/tp/.puppetlabs/etc/puppet/cisco.conf
+* Create the credentials hocon file eg  /Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
 default: {
   node: {
@@ -37,16 +37,16 @@ default: {
   }
 }
 ```
-1. **The following steps are only required if running puppet device command**
-1. Install java (puppet server uses ruby running on a jvm) eg on RHEL
+**The following steps are only required if running puppet device command**
+* Install java (puppet server uses ruby running on a jvm) eg on RHEL
 ```
 yum install java
 ```
-1. install the puppet-resource_api gem on the pupet server 
+* install the puppet-resource_api gem on the puppet server 
 ```
 /opt/puppetlabs/bin/puppetserver gem install puppet-resource_api --no-ri --no-rdoc
 ```
-1. restart puppet server 
+* restart puppet server 
 ```
 systemctl restart pe-puppetserver.service
 ```
