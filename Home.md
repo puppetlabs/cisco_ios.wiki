@@ -35,6 +35,14 @@ default: {
   }
 }
 ```
+* Include the cisco_ios class eg in a simple manifest.pp
+```
+include cisco_ios
+```
+* Run an apply to install
+```
+puppet apply manifest.pp
+```
 ## Setting up the puppet master
 * Install the [`puppetlabs-resource_api`](https://forge.puppet.com/puppetlabs/resource_api) module
 * Classify your puppet master with the resource_api::server class
