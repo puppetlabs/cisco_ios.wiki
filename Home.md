@@ -3,7 +3,7 @@
 # How to install and configure the module. 
 ## Simple setup (puppet resource only)
 
-Follow the steps 1 through 4 only. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
+Follow the steps for installing on an agent. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
 
 ## Advanced setup (puppet resource and puppet device)
 
@@ -11,7 +11,7 @@ It allows interrogation of the device and changing the configuration. Install th
 
 Other deployments are not supported as yet. eg having the master and device on separate machines.
 
-## Installing from source. 
+## Installing from source (agent setup) 
 
 * You should have access to the Github repo
 * Download extract the git tar into a directory (/etc/puppetlabs/code/modules) eugh, this sucks
@@ -37,7 +37,7 @@ default: {
   }
 }
 ```
-**The following steps are only required if running puppet device command**
+**Setting up the puppet master**
 * Install java (puppet server uses ruby running on a jvm) eg on RHEL
 ```
 yum install java
@@ -53,7 +53,7 @@ systemctl restart pe-puppetserver.service
 
 # How to get resources
 Here is a list of resources currently implemented https://github.com/puppetlabs/cisco_ios/tree/master/lib/puppet/type
-
+Some examples:
 network_interface
 ntp_auth_key
 ntp_config
