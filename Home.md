@@ -1,15 +1,13 @@
-**# Please note these instructions will change as the module.**
+**# Please note these instructions will change with the module.**
 
-# How to install and configure the module. 
-## Simple setup (puppet resource only)
+# How to install and configure the module. Installing from source
+## Puppet agent setup (puppet resource commands only)
 
 Follow the steps for installing on an agent. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
 
-## Advanced setup (puppet resource and puppet device)
+## Setting up the puppet master (puppet resource and puppet device commands)
 
 It allows interrogation of the device and changing the configuration. Install the module on to the puppet master, making sure the puppet master has network access to the target cisco device. 
-
-Other deployments are not supported as yet. eg having the master and device on separate machines.
 
 ## Installing from source (agent setup) 
 
