@@ -35,7 +35,7 @@ default: {
   }
 }
 ```
-**Setting up the puppet master**
+## Setting up the puppet master
 * Install java (puppet server uses ruby running on a jvm) eg on RHEL
 ```
 yum install java
