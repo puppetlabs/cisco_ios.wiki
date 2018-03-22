@@ -36,18 +36,9 @@ default: {
 }
 ```
 ## Setting up the puppet master
-* Install java (puppet server uses ruby running on a jvm) eg on RHEL
-```
-yum install java
-```
-* install the puppet-resource_api gem on the puppet server 
-```
-/opt/puppetlabs/bin/puppetserver gem install puppet-resource_api --no-ri --no-rdoc
-```
-* restart puppet server 
-```
-systemctl restart pe-puppetserver.service
-```
+* Install the [`puppetlabs-resource_api`](https://forge.puppet.com/puppetlabs/resource_api) module
+* Classify your puppet master with the resource_api::server class
+* Run the agent once on the master to apply the changes
 
 # How to get resources
 Here is a list of resources currently implemented https://github.com/puppetlabs/cisco_ios/tree/master/lib/puppet/type
