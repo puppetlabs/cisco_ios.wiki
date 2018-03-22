@@ -37,12 +37,6 @@ default: {
   }
 }
 ```
-1. install the net-ssh-telnet and puppet-resource_api gems for the agent as root
-```
-/opt/puppetlabs/puppet/bin/gem install net-ssh-telnet
-/opt/puppetlabs/puppet/bin/gem install puppet-resource_api
-/opt/puppetlabs/puppet/bin/gem install pry
-```
 1. **The following steps are only required if running puppet device command**
 1. Install java (puppet server uses ruby running on a jvm) eg on RHEL
 ```
@@ -98,8 +92,8 @@ We are still early in development. It would be of great help if you could instal
 
 # Extended goals
 ## Running puppet device
-* Running the new version of puppet device, that gives apply like functionality
-* Running the new version of puppet device, that gives resource like functionality
+* Running the new version of puppet device, that gives apply like functionality **COMPLETE**
+* Running the new version of puppet device, that gives resource like functionality **COMPLETE**
 * Running the new version of puppet device, that gives remote facts
 
 # Issues and Dependencies
