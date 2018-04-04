@@ -102,3 +102,4 @@ When first getting this set up and running on test machines we encountered some 
 
 ## Issues
 * https://tickets.puppetlabs.com/browse/PUP-2368 Boolean attributes do not work if they are the only attribute that changes. 
+* [bug to be created] network_interface is not ensurable. This means we cannot delete / add interfaces.
