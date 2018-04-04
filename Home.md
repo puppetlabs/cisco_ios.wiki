@@ -101,5 +101,5 @@ When first getting this set up and running on test machines we encountered some 
 * On Ubuntu we found that we needed: libffi-dev and rake to be installed.
 
 ## Issues
-* https://tickets.puppetlabs.com/browse/PUP-2368 Boolean attributes do not work if they are the only attribute that changes. 
+* https://tickets.puppetlabs.com/browse/PUP-2368 Boolean attributes do not work if they are the only attribute that changes.  This fundamentally breaks the tacacs resource.
 * [bug to be created] network_interface is not ensurable. This means we cannot delete / add interfaces.
