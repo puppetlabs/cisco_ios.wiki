@@ -96,5 +96,9 @@ We are still early in development. It would be of great help if you could instal
 # Issues and Dependencies
 When first getting this set up and running on test machines we encountered some issues, as below. If you hit issues check these points
 
-* Dependencies: ensure ruby-dev gem is installed.
+## Dependencies
+* ensure ruby-dev gem is installed.
 * On Ubuntu we found that we needed: libffi-dev and rake to be installed.
+
+## Issues
+* https://tickets.puppetlabs.com/browse/PUP-2368 Boolean attributes do not work if they are the only attribute that changes. 
