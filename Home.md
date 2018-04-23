@@ -19,6 +19,10 @@ puppet module install puppetlabs-resource_api
 ```
 * Download the contents from the following lib dir from this url and copy it into /etc/puppetlabs/code/modules/cisco_ios/lib
 https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib
+eg
+```
+cp -r ../netdev_stdlib/lib/puppet* lib
+```
 * Find the location for device.conf 
 ```
 puppet config print deviceconfig
