@@ -103,4 +103,4 @@ We are still in development. It would be of great help if you could install the 
 * On Ubuntu we found that we needed: libffi-dev and rake to be installed.
 
 ## Issues
-Please raise issues on this github repo.
+Please raise issues on this github repo [here](https://github.com/puppetlabs/cisco_ios/issues)
