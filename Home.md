@@ -12,7 +12,13 @@ It allows interrogation of the device and changing the configuration. Install th
 ## Installing from source (agent setup) 
 
 * You should have access to the Github repo
-* Download extract the git tar into a directory (/etc/puppetlabs/code/modules) eugh, this sucks
+* Download extract the git tar into the directory (/etc/puppetlabs/code/modules/cisco_ios)
+* Install the respective helper modules. 
+```
+puppet module install puppetlabs-resource_api
+```
+* Download the contents from the following lib dir from this url and copy it into /etc/puppetlabs/code/modules/cisco_ios/lib
+https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib
 * Find the location for device.conf 
 ```
 puppet config print deviceconfig
@@ -39,7 +45,7 @@ default: {
 ```
 include cisco_ios
 ```
-* Run an apply to install
+* Run an apply to install the module
 ```
 puppet apply manifest.pp
 ```
@@ -48,20 +54,17 @@ puppet apply manifest.pp
 * Classify your puppet master with the resource_api::server class
 * Run the agent once on the master to apply the changes
 
-# How to get resources
-Here is a list of resources currently implemented https://github.com/puppetlabs/cisco_ios/tree/master/lib/puppet/type
-Some examples:
-network_interface
-ntp_auth_key
-ntp_config
-ntp_server
-snmp_community
-snmp_notification_recieiver
-syslog_server
-tacacs
+# How to get/set resources
+
+The list list of resources currently implemented are in the readme
 The command 
 ```
-env FACTER_url="file:///Users/tp/.puppetlabs/etc/puppet/cisco.yaml" puppet resource ntp_config
+puppet device --resource --target target ntp_config
+```
+# How to apply resources
+The command 
+```
+puppet device  --target target --apply manifest.pp 
 ```
 ## Useful additional flags
 ```
@@ -71,8 +74,9 @@ env FACTER_url="file:///Users/tp/.puppetlabs/etc/puppet/cisco.yaml" puppet resou
 --trace
 # display the ruby stack trace if the puppet operation fails
 ```
+
 # Goals
-We are still early in development. It would be of great help if you could install the module and run the puppet resource command against the supported resources. We're happy to assist with this effort. The following feedback would be appreciated.
+We are still in development. It would be of great help if you could install the module and run the puppet resource command against the supported resources. We're happy to assist with this effort. The following feedback would be appreciated.
 
 ## Useful information for us:
 * What version of puppet agent are you running ?
@@ -91,15 +95,12 @@ We are still early in development. It would be of great help if you could instal
 ## Running puppet device
 * Running the new version of puppet device, that gives apply like functionality **COMPLETE**
 * Running the new version of puppet device, that gives resource like functionality **COMPLETE**
-* Running the new version of puppet device, that gives remote facts
 
 # Issues and Dependencies
-When first getting this set up and running on test machines we encountered some issues, as below. If you hit issues check these points
 
 ## Dependencies
 * ensure ruby-dev gem is installed.
 * On Ubuntu we found that we needed: libffi-dev and rake to be installed.
 
 ## Issues
-* https://tickets.puppetlabs.com/browse/PUP-2368 Boolean attributes do not work if they are the only attribute that changes.  This fundamentally breaks the tacacs resource.
-* [bug to be created] network_interface is not ensurable. This means we cannot delete / add interfaces.
+Please raise issues on this github repo.
