@@ -1,27 +1,22 @@
 **# Please note these instructions will change with the module.**
 
 # How to install and configure the module. Installing from source
-## Puppet agent setup (puppet resource commands only)
-
-Follow the steps for installing on an agent. If you want to run just the puppet resource command, this allows you to interrogate the device. The module can be installed on machine that has the puppet agent.
-
 ## Setting up the puppet master (puppet resource and puppet device commands)
 
 It allows interrogation of the device and changing the configuration. Install the module on to the puppet master, making sure the puppet master has network access to the target cisco device. 
 
-## Installing from source (agent setup) 
+## Installing from source (these steps will be simplified after a release of netdev_stdlib)
 
-* You should have access to the Github repo
-* Download extract the git tar into the directory (/etc/puppetlabs/code/modules/cisco_ios)
-* Install the respective helper modules. 
+* You should have access to the Github repo (or you wouldn't see this)
+* Download and extract the [git zip](https://github.com/puppetlabs/cisco_ios/archive/master.zip) into the directory (/etc/puppetlabs/code/modules/cisco_ios)
+* Install the respective helper module
 ```
 puppet module install puppetlabs-resource_api
 ```
-* Download the contents from the following lib dir from this url and copy it into /etc/puppetlabs/code/modules/cisco_ios/lib
-https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib
-eg
+* Download the contents of this lib from this [url](https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib) and copy it into cisco_ios lib folder
+ie
 ```
-cp -r ../netdev_stdlib/lib/puppet* lib
+cp -r ../netdev_stdlib/lib/puppet* /etc/puppetlabs/code/modules/cisco_ios/li
 ```
 * Find the location for device.conf 
 ```
@@ -33,7 +28,7 @@ puppet config print deviceconfig
   type cisco_ios
   url file:///Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
-* Create the credentials hocon file eg  /Users/tp/.puppetlabs/etc/puppet/cisco.conf
+* Create the credentials hocon file eg  /etc/puppetlabs/puppet/credentials.yaml
 ```
 default: {
   node: {
