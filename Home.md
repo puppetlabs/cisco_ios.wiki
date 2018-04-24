@@ -1,7 +1,7 @@
 **# Please note these instructions will change with the module.**
 
 # How to install and configure the module. Installing from source
-## Setting up the puppet master (puppet resource and puppet device commands)
+## Setting up the puppet master
 
 It allows interrogation of the device and changing the configuration. Install the module on to the puppet master, making sure the puppet master has network access to the target cisco device. 
 
@@ -55,12 +55,13 @@ puppet apply manifest.pp
 
 # How to get/set resources
 
-The list list of resources currently implemented are in the readme
+The list list of resources currently implemented are in the [https://github.com/puppetlabs/cisco_ios/blob/master/README.md](Readme)
+# How to get resources
 The command 
 ```
 puppet device --resource --target target ntp_config
 ```
-# How to apply resources
+# How to set resources
 The command 
 ```
 puppet device  --target target --apply manifest.pp 
@@ -75,7 +76,7 @@ puppet device  --target target --apply manifest.pp
 ```
 
 # Goals
-We are still in development. It would be of great help if you could install the module and run the puppet resource command against the supported resources. We're happy to assist with this effort. The following feedback would be appreciated.
+We are still in active development. The following feedback would be appreciated.
 
 ## Useful information for us:
 * What version of puppet agent are you running ?
@@ -89,11 +90,6 @@ We are still in development. It would be of great help if you could install the 
 * What was confusing ?
 * Our credentials are stored in a flat file, what are your guidelines for storing and specifying credentials - is there a standard that you are bound by ?
 * If applicable: Puppet device: what is missing, documentation ? functionality ? support ? 
-
-# Extended goals
-## Running puppet device
-* Running the new version of puppet device, that gives apply like functionality **COMPLETE**
-* Running the new version of puppet device, that gives resource like functionality **COMPLETE**
 
 # Issues and Dependencies
 
