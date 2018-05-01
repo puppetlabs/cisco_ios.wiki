@@ -1,10 +1,6 @@
 **# Please note these instructions will change with the module.**
 
 # How to install and configure the module. Installing from source
-## Setting up the puppet master
-
-It allows interrogation of the device and changing the configuration. Install the module on to the puppet master, making sure the puppet master has network access to the target cisco device. 
-
 ## Installing from source (these steps will be simplified after a release of netdev_stdlib)
 
 * You should have access to the Github repo (or you wouldn't see this)
