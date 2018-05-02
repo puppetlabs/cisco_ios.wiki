@@ -1,30 +1,30 @@
-**# Please note these instructions will change with the module.**
+**# Please note that these instructions will change with the module.**
 
-# How to install and configure the module. Installing from source
-## Installing from source (these steps will be simplified after a release of netdev_stdlib)
+# Install and configure the cisco_ios module
+## Install from source 
+> Note: These steps will be simplified after the next netdev_stdlib release.
 
-* You should have access to the Github repo (or you wouldn't see this)
-* Download and extract the [git zip](https://github.com/puppetlabs/cisco_ios/archive/master.zip) into the directory (/etc/puppetlabs/code/modules/cisco_ios)
-* Install the respective helper module
+1. Download and extract the [git zip](https://github.com/puppetlabs/cisco_ios/archive/master.zip) into the directory /etc/puppetlabs/code/modules/cisco_ios.
+2. Install the respective helper module:
 ```
 puppet module install puppetlabs-resource_api
 ```
-* Download the contents of this lib from this [url](https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib) and copy it into cisco_ios lib folder
-ie
+3. Download the contents of the lib from this [url](https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib), and copy it into the cisco_ios lib folder:
+
 ```
 cp -r ../netdev_stdlib/lib/puppet* /etc/puppetlabs/code/modules/cisco_ios/li
 ```
-* Find the location for device.conf 
+4. Find the location for device.conf: 
 ```
 puppet config print deviceconfig
 ```
-* Create / edit an entry for the cisco ios device, one entry per device
+5. Create / edit an entry for the cisco_ios device — one entry per device:
 ```
 [target]
   type cisco_ios
   url file:///Users/tp/.puppetlabs/etc/puppet/cisco.conf
 ```
-* Create the credentials hocon file eg  /etc/puppetlabs/puppet/credentials.yaml
+6. Create the credentials for a hocon file, for example,  /etc/puppetlabs/puppet/credentials.yaml:
 ```
 default: {
   node: {
@@ -36,33 +36,32 @@ default: {
   }
 }
 ```
-* Include the cisco_ios class eg in a simple manifest.pp
+7. Include the cisco_ios class, for example, in a simple manifest.pp:
 ```
 include cisco_ios
 ```
-* Run an apply to install the module
+8. Run an apply to install the module:
 ```
 puppet apply manifest.pp
 ```
-## Setting up the puppet master
-* Install the [`puppetlabs-resource_api`](https://forge.puppet.com/puppetlabs/resource_api) module
-* Classify your puppet master with the resource_api::server class
-* Run the agent once on the master to apply the changes
+## Set up the Puppet master
+1. Install the [`puppetlabs-resource_api`](https://forge.puppet.com/puppetlabs/resource_api) module.
+2. Classify your Puppet master with the `resource_api::server` class.
+3. Run the agent on the master to apply the changes.
 
-# How to get/set resources
+# Get and set resources
 
-The list list of resources currently implemented are in the [https://github.com/puppetlabs/cisco_ios/blob/master/README.md](Readme)
-# How to get resources
-The command 
+The list of resources that are currently implemented are in the [cisco_ios README](https://github.com/puppetlabs/cisco_ios/blob/master/README.md).
+
+Run the following command to get resources:
 ```
 puppet device --resource --target target ntp_config
 ```
-# How to set resources
-The command 
+Run the following command to set resources: 
 ```
 puppet device  --target target --apply manifest.pp 
 ```
-## Useful additional flags
+Useful flags:
 ```
 --debug
 # display additional logging during the puppet operation. With the cisco_ios module it will show the CLI commands being sent to the cisco box.
@@ -71,27 +70,22 @@ puppet device  --target target --apply manifest.pp
 # display the ruby stack trace if the puppet operation fails
 ```
 
-# Goals
-We are still in active development. The following feedback would be appreciated.
+# Dependencies
+* Ensure you install the ruby-dev gem.
+* On Ubuntu install a libffi-dev and rake.
 
-## Useful information for us:
-* What version of puppet agent are you running ?
-* What version of PE are you running ?
-* Could you get it to connect to a box and return some resource information?
-* What are the devices and versions of cisco boxes you ran against ?
-* The output of the puppet resource command with debug on.
+# Issues
+Please raise any issues in the [GitHub repo](https://github.com/puppetlabs/cisco_ios/issues).
 
-## What would prevent you from using this today 
-* Was installation ok - were any instructions missing or unclear ?
-* What was confusing ?
-* Our credentials are stored in a flat file, what are your guidelines for storing and specifying credentials - is there a standard that you are bound by ?
-* If applicable: Puppet device: what is missing, documentation ? functionality ? support ? 
+# Feedback
+This module is under active development. Feedback on the following questions would be appreciated.
 
-# Issues and Dependencies
-
-## Dependencies
-* ensure ruby-dev gem is installed.
-* On Ubuntu we found that we needed: libffi-dev and rake to be installed.
-
-## Issues
-Please raise issues on this github repo [here](https://github.com/puppetlabs/cisco_ios/issues)
+* What version of the Puppet agent are you running?
+* What version of PE are you running?
+* Were you able to connect to a box and return resource information?
+* What were the devices and versions of cisco boxes you ran against?
+* What was the output of the puppet resource command with debug on?
+* How was the installation process - were any instructions missing or unclear?
+* What have you found confusing when using this module?
+* Our credentials are stored in a flat file - what are your guidelines for storing and specifying credentials? Are there standards that you have to follow?
+* Puppet device (if applicable): What is missing - documentation, functionality, support? 
