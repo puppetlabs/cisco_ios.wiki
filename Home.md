@@ -9,11 +9,11 @@
 ```
 puppet module install puppetlabs-resource_api
 ```
-3. Download the `resource_api` branch of the `netdev_stdlib` repo, and copy it into the `cisco_ios/lib` directory:
+3. Download the `netdev_stdlib` repo, and install:
 
 ```
-git clone https://github.com/tphoney/netdev_stdlib.git -b resource_api
-cp -r netdev_stdlib/lib/puppet* /etc/puppetlabs/code/modules/cisco_ios/lib/
+wget https://github.com/puppetlabs/netdev_stdlib/archive/master.tar.gz
+puppet module install master.tar.gz
 ```
 4. Find the location for device.conf: 
 ```
