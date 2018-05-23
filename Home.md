@@ -9,7 +9,7 @@
 ```
 puppet module install puppetlabs-resource_api
 ```
-3. Download the `netdev_stdlib` repo, and install:
+3. Download the `netdev_stdlib` module, and install:
 
 ```
 wget https://github.com/puppetlabs/netdev_stdlib/archive/master.tar.gz
