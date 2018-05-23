@@ -4,43 +4,41 @@
 ## Install from source 
 > Note: These steps will be simplified after the next netdev_stdlib release.
 
-1. Download and extract the [git zip](https://github.com/puppetlabs/cisco_ios/archive/master.zip) into the directory /etc/puppetlabs/code/modules/cisco_ios.
-2. Install the respective helper module:
+1. Download and extract the [git zip archive](https://github.com/puppetlabs/cisco_ios/archive/master.zip) of this `cisco_ios` module into the `/etc/puppetlabs/code/modules/cisco_ios` directory
+2. Install the `resource_api` helper module:
 ```
 puppet module install puppetlabs-resource_api
 ```
-3. Download the contents of the lib from this [url](https://github.com/tphoney/netdev_stdlib/tree/resource_api/lib), and copy it into the cisco_ios lib folder:
+3. Download the `resource_api` branch of the `netdev_stdlib` repo, and copy it into the `cisco_ios/lib` directory:
 
 ```
-cp -r ../netdev_stdlib/lib/puppet* /etc/puppetlabs/code/modules/cisco_ios/li
+git clone https://github.com/tphoney/netdev_stdlib.git -b resource_api
+cp -r netdev_stdlib/lib/puppet* /etc/puppetlabs/code/modules/cisco_ios/lib/
 ```
 4. Find the location for device.conf: 
 ```
 puppet config print deviceconfig
 ```
-5. Create / edit an entry for the cisco_ios device — one entry per device:
+5. Create / edit an entry for the device (in this example, named `cisco_device.puppetlabs.net`) in `device.conf`:
 ```
-[target]
-  type cisco_ios
-  url file:///Users/tp/.puppetlabs/etc/puppet/cisco.conf
+[cisco_device.puppetlabs.net]
+type cisco_ios
+url file:///etc/puppetlabs/puppet/cisco_device.puppetlabs.net.yaml
 ```
-6. Create the credentials for a hocon file, for example,  /etc/puppetlabs/puppet/credentials.yaml:
+6. Create the credentials file (`/etc/puppetlabs/puppet/cisco_device.puppetlabs.net.yaml`) for the device:
 ```
-default: {
-  node: {
-    "address": "cisco_device.puppetlabs.net"
-    "port": 22
-    "username": "admin"
-    "password": "<PASSWORD>"
-    "enable_password": "<PASSWORD>"
-  }
-}
+"address": "cisco_device.puppetlabs.net"
+"port": 22
+"username": "admin"
+"password": "<PASSWORD>"
+"enable_password": "<PASSWORD>"
 ```
-7. Include the cisco_ios class, for example, in a simple manifest.pp:
+7. Include the `cisco_ios` and `resource_api::server` classes in a simple manifest.pp:
 ```
 include cisco_ios
+include resource_api::server
 ```
-8. Run an apply to install the module:
+8. Apply the manifest to install the module:
 ```
 puppet apply manifest.pp
 ```
@@ -55,11 +53,11 @@ The list of resources that are currently implemented are in the [cisco_ios READM
 
 Run the following command to get resources:
 ```
-puppet device --resource --target target ntp_config
+puppet device --resource --target cisco_device.puppetlabs.net ntp_config
 ```
 Run the following command to set resources: 
 ```
-puppet device  --target target --apply manifest.pp 
+puppet device --verbose --target cisco_device.puppetlabs.net --apply manifest.pp 
 ```
 Useful flags:
 ```
