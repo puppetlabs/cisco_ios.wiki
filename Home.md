@@ -1,28 +1,33 @@
 **# Please note that these instructions will change with the module.**
 
 # Install and configure the cisco_ios module
-## Install from source 
-> Note: These steps will be simplified after the next netdev_stdlib release.
 
-1. Download and extract the [git zip archive](https://github.com/puppetlabs/cisco_ios/archive/master.zip) of this `cisco_ios` module into the `/etc/puppetlabs/code/modules/cisco_ios` directory
+## Install from source 
+
+1. Download and extract the [git zip archive](https://github.com/puppetlabs/cisco_ios/archive/master.zip) of this `cisco_ios` module into the `/etc/puppetlabs/code/modules/cisco_ios` directory. (When the module is published on the Forge this step will change to use the puppet module install command)
+
 2. Install the `resource_api` helper module:
 ```
 puppet module install puppetlabs-resource_api
 ```
+
 3. Install the `netdev_stdlib` module:
 ```
 puppet module install puppetlabs-netdev_stdlib
 ```
+
 4. Find the location for device.conf: 
 ```
 puppet config print deviceconfig
 ```
+
 5. Create / edit an entry for the device (in this example, named `cisco_device.puppetlabs.net`) in `device.conf`:
 ```
 [cisco_device.puppetlabs.net]
 type cisco_ios
 url file:///etc/puppetlabs/puppet/cisco_device.puppetlabs.net.yaml
 ```
+
 6. Create the credentials file (`/etc/puppetlabs/puppet/cisco_device.puppetlabs.net.yaml`) for the device:
 ```
 "address": "cisco_device.puppetlabs.net"
@@ -31,11 +36,13 @@ url file:///etc/puppetlabs/puppet/cisco_device.puppetlabs.net.yaml
 "password": "<PASSWORD>"
 "enable_password": "<PASSWORD>"
 ```
+
 7. Include the `cisco_ios` and `resource_api::server` classes in a simple manifest.pp:
 ```
 include cisco_ios
 include resource_api::server
 ```
+
 8. Apply the manifest to install the module:
 ```
 puppet apply manifest.pp
